@@ -19,6 +19,7 @@ Drag joints to pose the figure, then capture it as an `IMAGE` output.
 - 🦴 **Full body rigging** — head, neck, chest, abdomen, arms, hands, legs, feet
 - 👁️ **Eye control** — drag the pupils to move the gaze direction
 - 🎥 **Camera control** — pan (drag background) and zoom (mouse wheel) with reset
+- 🧩 **Nodes 2.0 support** — works with both Nodes 2.0 (Modern Node Design) and the classic canvas nodes / Nodes 2.0・クラシック表示の両対応
 - 🖼️ **Texture atlas** — load a single PNG to skin all body parts via UV mapping (L/R separated UVs)
 - 👤 **Head toggle** — switch between front face and back of head
 - 👕 **Body toggle** — switch between front and back torso
@@ -91,7 +92,7 @@ git clone https://github.com/ketle-man/comfyui-2dpose-editor.git
 | Operation | Action |
 |-----------|--------|
 | Drag background | Pan the camera |
-| Mouse wheel | Zoom in / out |
+| Mouse wheel | Zoom in / out (in Nodes 2.0, click the canvas once first) |
 | 🎥 Reset Camera | Return to default view |
 
 ### Control points
@@ -155,6 +156,10 @@ Left (L) and Right (R) UV regions are separate, allowing asymmetric textures and
 ---
 
 ## Changelog
+
+### v1.2.1
+- Nodes 2.0 support: mouse wheel now zooms the pose instead of the workflow (click the canvas once first)
+- Output size (Std / BG / Custom, W×H) is now shown correctly after reloading a saved workflow
 
 ### v1.2.0
 - Background color picker (`🎨 BG:`) with `✕` button to clear to transparent

@@ -2,6 +2,22 @@
 
 ---
 
+## v1.2.1 — 2026-12-26
+
+### Fixed
+- **Nodes 2.0: mouse wheel zoomed the workflow instead of the pose** — the canvas now has
+  `data-capture-wheel="true"` + `tabindex="-1"` and takes focus on `pointerdown`.
+  Before the first click, the wheel still zooms the workflow (frontend behavior)
+- **Output size UI reset to `Std` after loading a workflow** (both renderers) — the saved
+  `output_size_mode` / `custom_width` / `custom_height` were kept in the hidden widgets but not shown.
+  `onConfigure` now restores the buttons, W/H inputs and aspect ratio frame
+
+### Verified
+- Frontend 1.62.3 / ComfyUI 0.50.0, Nodes 2.0 and classic: layout, hidden widgets, bone drag, pan, zoom,
+  capture, prompt values, image drop, save → load. `widgets_values` count unchanged (5)
+
+---
+
 ## v1.2.0 — 2026-04-25
 
 ### Overview

@@ -212,7 +212,12 @@ app.registerExtension({
             cvs.style.cssText =
                 `width:${CVS_DISPLAY}px;height:${CVS_DISPLAY}px;` +
                 "background:#e0e0e0;border-radius:6px;cursor:grab;" +
-                "display:block;box-shadow:0 2px 8px rgba(0,0,0,0.5);";
+                "display:block;outline:none;box-shadow:0 2px 8px rgba(0,0,0,0.5);";
+            // Nodes 2.0: フォーカス中の data-capture-wheel 要素だけがホイールを受け取れる。
+            // これが無いとワークフロー側がズームする（クラシック表示には影響しない）。
+            cvs.dataset.captureWheel = "true";
+            cvs.tabIndex = -1;
+            cvs.addEventListener("pointerdown", () => cvs.focus({ preventScroll: true }), true);
             cvs.addEventListener("mousedown", () => { cvs.style.cursor = "grabbing"; });
             cvs.addEventListener("mouseup",   () => { cvs.style.cursor = "grab"; });
             cvs.addEventListener("mouseleave",() => { cvs.style.cursor = "grab"; });
@@ -488,6 +493,20 @@ app.registerExtension({
 
             // 初期同期
             syncBackendWidgets();
+
+            // ワークフロー読み込み後、保存された出力サイズを UI と枠に反映する
+            const origOnConfigure = node.onConfigure;
+            node.onConfigure = function (...args) {
+                const r = origOnConfigure?.apply(this, args);
+                const val = (name) => node.widgets?.find(w => w.name === name)?.value;
+                customW = parseInt(val("custom_width"))  || 600;
+                customH = parseInt(val("custom_height")) || 600;
+                wInput.value = customW;
+                hInput.value = customH;
+                const mode = val("output_size_mode");
+                setSizeMode(["Standard", "Background", "Custom"].includes(mode) ? mode : "Standard");
+                return r;
+            };
 
             return ret;
         };
